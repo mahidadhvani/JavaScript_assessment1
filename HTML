@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Interaction Form</title>
+  <link rel="stylesheet" href="Ass.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Customer Interaction Form</h2>
+
+  <form id="customerForm">
+    <input type="text" id="name" placeholder="Full Name">
+    <small></small>
+
+    <input type="text" id="phone" placeholder="Phone Number">
+    <small></small>
+
+    <input type="email" id="email" placeholder="Email Address">
+    <small></small>
+
+    <select id="vehicle">
+      <option value="">Select Vehicle</option>
+      <option>Car</option>
+      <option>Bike</option>
+      <option>Truck</option>
+    </select>
+    <small></small>
+
+    <textarea id="complaint" placeholder="Enter Complaint"></textarea>
+    <small></small>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+</div>
+
+<script src="Ass.js"></script>
+</body>
+</html>
