@@ -1,0 +1,74 @@
+const form = document.getElementById("customerForm");
+const message = document.getElementById("message");
+
+form.addEventListener("input", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") {
+    validateField(e.target);
+  }
+});
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  let valid = true;
+  const inputs = form.querySelectorAll("input, textarea, select");
+
+  inputs.forEach(input => {
+    if (!validateField(input)) valid = false;
+  });
+
+  if (!valid) {
+    message.textContent = "Please fix errors";
+    message.style.color = "red";
+    return;
+  }
+
+  const data = {
+    name: name.value,
+    phone: phone.value,
+    email: email.value,
+    vehicle: vehicle.value,
+    complaint: complaint.value
+  };
+
+  const records = JSON.parse(localStorage.getItem("customers")) || [];
+  records.push(data);
+  localStorage.setItem("customers", JSON.stringify(records));
+
+  message.textContent = "Form submitted successfully!";
+  message.style.color = "green";
+  form.reset();
+});
+
+function validateField(input) {
+  const value = input.value.trim();
+  const error = input.nextElementSibling;
+
+  if (!value) {
+    error.textContent = "Required field";
+    return false;
+  }
+
+  if (input.id === "name" && value.length < 3) {
+    error.textContent = "Min 3 characters";
+    return false;
+  }
+
+  if (input.id === "phone" && !/^\d{10}$/.test(value)) {
+    error.textContent = "10 digit number required";
+    return false;
+  }
+
+  if (input.id === "email" && !/^\S+@\S+\.\S+$/.test(value)) {
+    error.textContent = "Invalid email";
+    return false;
+  }
+
+  if (input.id === "complaint" && value.length < 10) {
+    error.textContent = "Min 10 characters";
+    return false;
+  }
+
+  error.textContent = "";
+  return true;
+}
